@@ -12,7 +12,7 @@ locked = true
 [tools]
 gh = "2.107.0"
 node = "26.15.0"
-"aqua:aubepkg/aube" = "2.11.3"
+"aqua:aubepkg/aube" = "2.12.0"
 "npm:skill-check" = "1.2.0"
 
 [task_config]
