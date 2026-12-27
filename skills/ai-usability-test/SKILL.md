@@ -53,7 +53,7 @@ A narrower information access condition (for example "product docs only") is a s
 - Write each task in the words a real user would use when asking an AI agent: the request, an input example and an observable completion condition.
 - Do not name APIs, commands, or places to look. Write "Create a workflow that invokes this Lambda function and returns its payload", not "Use `aws.lambda.invoke()` and `Output`".
 - With a focus area, design at least one task where the focused behaviour is likely to arise naturally, through the input or situation the user hands over (stale content, a conflicting config). Do not tell the tester which mistake to make or which known issue to hit.
-- Check the docs that no task asks for something the product declares out of scope.
+- Check the docs that every task asks for something the product does.
 - Include the tasks the user specified, keeping their requirements unchanged; fill in a missing input example or completion condition yourself.
 - Write exploration tasks fresh every run, because a product tuned against the same tasks run after run gets tuned for those tasks. To compare before and after a change, keep a small set of comparison tasks with fixed requirements and completion conditions, and still add fresh exploration tasks. Keep model, harness, tools, information access and setup the same across compared runs as far as possible, and record any difference.
 - Save the task definitions where testers cannot read them.
