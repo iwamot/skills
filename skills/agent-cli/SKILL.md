@@ -32,7 +32,6 @@ Each section answers a question the one before it raises. This is an order, not 
 4. **What the agent sees** — one success, then every failure the agent will actually meet, each with its real stderr.
 5. **Reference** — `--help` verbatim, then bullets for what `--help` has no room for: matching rules, what a write does on failure, and whatever the tool's own input format can collide with.
 6. **Output** — the stable shapes as a table, and the parts that ride on top and are not stable.
-7. **Out of scope.**
 
 ## `--help` shape
 
@@ -56,7 +55,7 @@ Steps 1-3 gather evidence, 4-6 produce findings, 7 reports. Do not skip to the r
    A linter automates part of it. `bash scripts/agent_lint.sh PATH_TO_BINARY` runs `cli-agent-lint`, which needs a Go toolchain and an install, so ask before installing (see Troubleshooting for its errors). Triage every non-PASS into adopt / skip-with-reason / false positive. The reasons are the deliverable; the score is not. Its active checks execute the target as a subprocess, so run it from an empty scratch directory; keep `--no-probe` for a target that reaches the network or spends a rate limit, and say in the report that the active checks were skipped. A passive run leaves about a third of the checks unevaluated, the one on actionable error messages among them.
 5. **Diff the instruction paragraph against stderr.** For each failure in the matrix: what does the paragraph tell the agent to do, and what does stderr tell it? Any disagreement is a finding, and the paragraph is usually the side that is wrong.
 6. **Count the copies of the instruction paragraph** (source, README, every agent instruction file it was pasted into, anywhere else it was copied to) and say which copies no test protects. A copy pasted into an agent instruction file goes stale with every release that changes the paragraph, and nothing in the tool's repository can update it, so the release notes of such a release say to paste it again.
-7. **Report** in the language the user wrote in. Findings first, each with the observed line and the proposed line; then the lint triage table if a linter ran; then what was checked and found fine. Group the proposals by how much they break: breaking for exit codes and output shapes, because callers depend on those as a contract; behavioural for messages; docs-only for README and help text.
+7. **Report** in the language the user wrote in. Findings first, each with the observed line and the proposed line; then the lint triage table if a linter ran; then what was checked and found fine. Group the proposals by how much they break: breaking for exit codes and output shapes, because callers depend on those as a contract; behavioural for messages; docs-only for README and help text. The report proposes diffs: edit the target repo's README, or an agent instruction file the paragraph was pasted into, only when asked.
 
 ## Troubleshooting
 
@@ -69,8 +68,3 @@ Relay the script's message verbatim and suggest the matching remediation.
 | `cli-agent-lint not found; ...` | Relay the install command and ask before running it; it is a persistent change to the user's environment |
 
 The script exits with the linter's own status when it ran: `0` when every check passed, `1` when at least one fail-severity check did not. Neither is a reason to stop; both need step 4's triage.
-
-## What this skill does not do
-
-- It proposes diffs. It does not edit the target repo's README, or any agent instruction file the paragraph was pasted into, without being asked.
-- It carries no time-bound facts about any agent harness (feature flags, prompt wording). Those go stale and belong in the user's own notes.
