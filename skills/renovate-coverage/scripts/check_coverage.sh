@@ -34,7 +34,7 @@ fi
 # its title would otherwise be read in its place.
 dashboard=$(gh issue list --search "Dependency Dashboard in:title" --state open \
   --json title,body \
-  --jq 'map(select(.title == "Dependency Dashboard"))[0].body // ""' 2>/dev/null || echo "")
+  --jq 'map(select(.title == "Dependency Dashboard"))[0].body // ""')
 
 if [ -z "$dashboard" ]; then
   echo "ERROR: open 'Dependency Dashboard' issue not found." >&2
@@ -46,7 +46,8 @@ fi
 # Installed dependencies (node_modules at any depth, .venv) and build output stay
 # out without listing them here. The patterns are the default managerFilePatterns
 # of the managers named on each line, so a file Renovate reads is not skipped.
-mapfile -t files < <(git ls-files | grep -E \
+# Git would put a path that is not ASCII in quotes, which no pattern matches.
+mapfile -t files < <(git -c core.quotePath=false ls-files | grep -E \
   -e '(^|/)(workflow-templates|\.(github|gitea|forgejo)/(workflows|actions))/.+\.ya?ml$' \
   -e '(^|/)action\.ya?ml$' `# github-actions` \
   -e '(^|/|\.)([Dd]ocker|[Cc]ontainer)file$' -e '(^|/)([Dd]ocker|[Cc]ontainer)file[^/]*$' `# dockerfile` \
