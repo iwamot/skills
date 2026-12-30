@@ -22,7 +22,7 @@ fi
 bin=$1
 shift
 
-if [ ! -x "$bin" ]; then
+if [ ! -f "$bin" ] || [ ! -x "$bin" ]; then
   echo "ERROR: $bin: not an executable file; build the CLI first and pass the built binary" >&2
   exit 2
 fi
@@ -31,6 +31,11 @@ if ! command -v cli-agent-lint >/dev/null 2>&1; then
   echo "ERROR: cli-agent-lint not found; install with: go install github.com/Camil-H/cli-agent-lint@latest" >&2
   echo "Then put its bin directory on PATH: export PATH=\"\$PATH:\$(go env GOPATH)/bin\"" >&2
   exit 3
+fi
+
+# The linter looks a name without a slash up in PATH.
+if [[ "$bin" != */* ]]; then
+  bin="./$bin"
 fi
 
 status=0
